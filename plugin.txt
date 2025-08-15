@@ -1,0 +1,13 @@
+# Set VARIABLEs here to allow variation in your plugin
+
+VARIABLE metucube_target_name METUCUBE
+VARIABLE metucube_int_name METUCUBE_INT
+VARIABLE metucube_host_name host.docker.internal
+VARIABLE metucube_port 2945
+
+TARGET METUCUBE <%= metucube_target_name %>
+  LOG_RETAIN_TIME 360000 # 10 hrs
+  REDUCED_LOG_RETAIN_TIME 360000 # 10hrs
+  TLM_LOG_CYCLE_TIME 300
+INTERFACE <%= metucube_int_name %> openc3/interfaces/tcpip_client_interface.py host.docker.internal <%= metucube_port %> <%= metucube_port %> 10.0 None BURST
+  MAP_TARGET <%= metucube_target_name %>
